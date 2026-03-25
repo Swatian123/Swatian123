@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Sharing</title>
+</head>
+
+<body style="text-align:center; font-family:sans-serif;">
+  <h2>Share Your Location</h2>
+  <button onclick="sendLocation()">Share Location</button>
+
+  <p id="status"></p>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "YOUR_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+
+    function sendLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+
+          db.collection("locations").add({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            time: new Date()
+          });
+
+          document.getElementById("status").innerText = "Location Sent!";
+        });
+      }
+    }
+  </script>
+</body>
+</html>
